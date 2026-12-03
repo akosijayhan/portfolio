@@ -27,7 +27,7 @@ defineExpose({
     <!-- Floating Trigger Button (Bottom-Right Corner) -->
     <button class="donate-floating-btn" @click="isModalOpen = true" aria-label="Open GCash Donation">
       <span class="coffee-icon">☕</span>
-      <span class="btn-text">Pindot mo 'to</span>
+      <span class="btn-text">click here</span>
     </button>
 
     <!-- Donation Modal Popup -->

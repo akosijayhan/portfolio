@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
+// Make sure 'img_1.png' matches the exact filename inside your src/assets/ folder
+import profilePic from '/ayos.jpg'
 
 const canvasRef = ref<HTMLCanvasElement | null>(null)
 let animationFrameId: number
@@ -37,13 +39,12 @@ const educationList = [
 
 const hobbies = [
   { icon: '🏀', label: 'Basketball' },
-  { icon: '🎮', label: 'Mobile Gaming' },
-  { icon: '✈️', label: 'Travel & Exploration' },
   { icon: '🥂', label: 'Inuman' },
+  { icon: '🎮', label: 'Mobile Gaming' },
+  { icon: '✈️', label: 'Travel' },
   { icon: '🌿', label: 'Nature & Outdoor Adventures' },
 ]
 
-// Canvas Particle System
 let nodes: Node[] = []
 const NODE_COUNT = 30
 const CONNECT_DISTANCE = 130
@@ -83,13 +84,11 @@ const draw = () => {
       const nodeB = nodes[j]
       if (!nodeB) continue
 
-      // Fixed: Corrected distance math formulas
       const dx = nodeA.x - nodeB.x
       const dy = nodeA.y - nodeB.y
       const dist = Math.sqrt(dx * dx + dy * dy)
 
       if (dist < CONNECT_DISTANCE) {
-        // Fixed: Corrected opacity falloff math
         const opacity = (1 - dist / CONNECT_DISTANCE) * 0.3
         ctx.strokeStyle = `rgba(184, 255, 87, ${opacity})`
         ctx.lineWidth = 1
@@ -112,7 +111,6 @@ const draw = () => {
     ctx.shadowColor = '#b8ff57'
     ctx.shadowBlur = 8
     ctx.beginPath()
-    // Fixed: Corrected arc 2*PI radian formula
     ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2)
     ctx.fill()
     ctx.shadowBlur = 0
@@ -147,7 +145,7 @@ onUnmounted(() => {
     <div class="orb orb-2"></div>
 
     <div class="content-container">
-      <p class="eyebrow">ABOUT ME</p>
+      <p class="eyebrow">01 — ABOUT ME</p>
 
       <h2>
         Engineering ideas
@@ -155,8 +153,20 @@ onUnmounted(() => {
       </h2>
 
       <div class="about-grid">
-        <!-- Bio Content -->
+        <!-- Left Column: Portrait + Bio + Hobbies -->
         <div class="about-content">
+          <div class="profile-frame">
+            <img
+                :src="profilePic"
+                alt="Jayhan B. Dayag"
+                class="profile-photo"
+            />
+            <div class="photo-badge">
+              <span class="status-dot"></span>
+              <span>CPE STUDENT • TUGUEGARAO</span>
+            </div>
+          </div>
+
           <p class="bio-lead">
             I'm <strong class="highlight">Jayhan B. Dayag</strong>, a 21-year-old Computer Engineering student born and raised in <strong class="highlight">Tuguegarao City, Cagayan</strong>.
           </p>
@@ -177,7 +187,7 @@ onUnmounted(() => {
           </div>
         </div>
 
-        <!-- Education Section -->
+        <!-- Right Column: Education Section -->
         <div class="education-container">
           <h3 class="education-heading">Education</h3>
 
@@ -202,7 +212,7 @@ onUnmounted(() => {
 .section {
   position: relative;
   padding: 120px 10%;
-  background: transparent;
+  background: #0d0f14;
   color: #ffffff;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   overflow: hidden;
@@ -289,6 +299,60 @@ h2 span {
   grid-template-columns: 1fr 1fr;
   gap: 60px;
   align-items: start;
+}
+
+/* Profile Photo Card */
+.profile-frame {
+  position: relative;
+  width: 240px;
+  height: 280px;
+  margin-bottom: 36px;
+  border-radius: 14px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(184, 255, 87, 0.35);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 25px rgba(184, 255, 87, 0.12);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.profile-frame:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 0 0 35px rgba(184, 255, 87, 0.25);
+}
+
+.profile-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 8px;
+  display: block;
+}
+
+.photo-badge {
+  position: absolute;
+  bottom: -12px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #0d0f14;
+  border: 1px solid rgba(184, 255, 87, 0.45);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #b8ff57;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #b8ff57;
+  box-shadow: 0 0 8px #b8ff57;
 }
 
 .about-content p {
@@ -425,6 +489,11 @@ h2 span {
 
   h2 {
     letter-spacing: -1.5px;
+  }
+
+  .profile-frame {
+    width: 200px;
+    height: 240px;
   }
 }
 </style>
